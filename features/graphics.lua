@@ -1,4 +1,32 @@
 return function(mod)
+  -- Imagens carregadas direto por love.graphics.newImage (ex.: intro).
+  -- Esquerda = caminho que o jogo pede; direita = PNG dentro do mod.
+  local state = {
+    images = {
+      ["data/generated/gba/intro/intro_copyright.png"] = "assets/gen3-export/intro/intro_copyright.png",
+    },
+    read = function(file) return mod:read(file) end,
+    memo = {},
+  }
+  love.graphics._modImageState = state  -- recarregar o mod atualiza o estado
+
+  if not love.graphics._modImageBridge then
+    love.graphics._modImageBridge = true
+    local newImage = love.graphics.newImage
+    love.graphics.newImage = function(src, ...)
+      local s = love.graphics._modImageState
+      local file = type(src) == "string" and s.images[src]
+      if file then
+        if not s.memo[file] then
+          local bytes = assert(s.read(file), "Missing asset " .. file)
+          s.memo[file] = love.image.newImageData(love.filesystem.newFileData(bytes, "asset.png"))
+        end
+        return newImage(s.memo[file], ...)
+      end
+      return newImage(src, ...)
+    end
+  end
+
   -- Os glifos adicionados ocupam as células 0x30-0x33 nas fontes latin_normal e latin_small.
   local FrlgFont = require("src.ui.game3.frlg_font")
   FrlgFont.LATIN_GLYPHS[0x30] = "Ã"

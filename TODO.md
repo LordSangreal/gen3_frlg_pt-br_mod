@@ -6,8 +6,14 @@
   - Menu de comprar bicicleta (BICYCLE e NO THANKS)
   - Menu da máquina de vendas do último andar do prédio de Celadon (FRESH WATER, SODA POP, LEMONADE e EXIT)
   - Menu do elevador da base da Equipe Rocket no cassino (B1F, B2F, B3F e EXIT)
+  - Menu do elevador do Shopping de Celadon (5F, 4F, 3F, 2F, 1F e EXIT)
+  - Menu de seleção de fósseis para dar ao cientista lá em Cinnabar
+  - Menu de seleção de ilhas, em Vermilion ou Setii
+  - Menu de se gabar (HALL OF FAME, QUIT)
 - Corrigir bugs menores de textos passando a janela:
   - Ao perguntar qual PC deve ser acessado, o nome "PC do PROF. CARVALHO" passa da janela por 3 letras
+  - Ao pegar um item ZINCO, a mensagem "{PLAYER} guardou {STR_VAR_2}\\nno {STR_VAR_3}." aparece "ZINC" no lugar de "ZINCO"
+  - Nomes de algumas localidades (ESTRADA INCANDESCENTE)
 - Editar diversos gráficos do jogo:
   - Tela-título
   - Tela de dados de pokémon
