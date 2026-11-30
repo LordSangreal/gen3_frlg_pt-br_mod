@@ -1,12 +1,49 @@
 return function(mod)
-  -- Imagens carregadas direto por love.graphics.newImage (ex.: intro).
-  -- Esquerda = caminho que o jogo pede; direita = PNG dentro do mod.
+  -- Imagens carregadas direto por love.graphics.newImage (intro/título).
+  local INTRO = "data/generated/gba/intro/"          -- o que o jogo pede
+  local MOD_INTRO = "assets/gen3-export/intro/"      -- onde ficam os PNGs do mod
+
+  -- Iguais em FireRed e LeafGreen: ficam direto em intro/
+  local SHARED = {
+    ["intro_copyright.png"] = true,
+  }
+  -- Diferem entre as versões: ficam em intro/firered/ ou intro/leafgreen/
+  local VERSIONED = {
+    ["copyright_press_start.png"] = true,
+    ["press_start.png"] = true,
+    ["title_copyright.png"] = true,
+    ["title_logo.png"] = true,
+    ["title_press_start.png"] = true,
+    ["title_screen.png"] = true,
+  }
+
+  local GameVersion = require("src.core.GameVersion")
+  local function currentVersion()
+    local ok, v = pcall(GameVersion.get)
+    v = ok and tostring(v):lower() or ""
+    if v:find("leafgreen") then return "leafgreen" end
+    if v:find("firered") then return "firered" end
+  end
+
+  -- Devolve o arquivo do mod para um caminho pedido pelo jogo, ou nil.
+  local function resolve(src)
+    local name = type(src) == "string" and src:match("^" .. INTRO:gsub("%p", "%%%0") .. "([^/]+)$")
+    if not name then return nil end
+    if SHARED[name] then return MOD_INTRO .. name end
+    if VERSIONED[name] then
+      local v = currentVersion()
+      if v then return MOD_INTRO .. v .. "/" .. name end
+    end
+  end
+
   local state = {
-    images = {
-      ["data/generated/gba/intro/intro_copyright.png"] = "assets/gen3-export/intro/intro_copyright.png",
-    },
-    read = function(file) return mod:read(file) end,
+    resolve = resolve,
+    read = function(file)
+      local ok, bytes = pcall(function() return mod:read(file) end)
+      return ok and bytes or nil
+    end,
     memo = {},
+    logged = false,
   }
   love.graphics._modImageState = state  -- recarregar o mod atualiza o estado
 
@@ -15,13 +52,15 @@ return function(mod)
     local newImage = love.graphics.newImage
     love.graphics.newImage = function(src, ...)
       local s = love.graphics._modImageState
-      local file = type(src) == "string" and s.images[src]
+      local file = s.resolve(src)
       if file then
-        if not s.memo[file] then
-          local bytes = assert(s.read(file), "Missing asset " .. file)
-          s.memo[file] = love.image.newImageData(love.filesystem.newFileData(bytes, "asset.png"))
+        if s.memo[file] == nil then
+          local bytes = s.read(file)
+          s.memo[file] = bytes
+            and love.image.newImageData(love.filesystem.newFileData(bytes, "asset.png"))
+            or false
         end
-        return newImage(s.memo[file], ...)
+        if s.memo[file] then return newImage(s.memo[file], ...) end
       end
       return newImage(src, ...)
     end
