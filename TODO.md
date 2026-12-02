@@ -15,5 +15,4 @@
   - Ao pegar um item ZINCO, a mensagem "{PLAYER} guardou {STR_VAR_2}\\nno {STR_VAR_3}." aparece "ZINC" no lugar de "ZINCO"
   - Nomes de algumas localidades (ESTRADA INCANDESCENTE)
 - Editar diversos gráficos do jogo:
-  - Tela de dados de pokémon
-  - Tela de batalha
+  - placas "gym", "p.c." e "mart"

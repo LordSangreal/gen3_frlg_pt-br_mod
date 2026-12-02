@@ -1,11 +1,13 @@
 return function(mod)
-  -- Imagens carregadas direto por love.graphics.newImage (intro/título).
-  local INTRO = "data/generated/gba/intro/"          -- o que o jogo pede
-  local MOD_INTRO = "assets/gen3-export/intro/"      -- onde ficam os PNGs do mod
+  local ROOT = "assets/gen3-export/"
+  local CACHE = "data/generated/gba/"
+  local INTRO = CACHE .. "intro/"                    -- o que o jogo pede
+  local MOD_INTRO = ROOT .. "intro/"                 -- onde ficam os PNGs do mod
 
   -- Iguais em FireRed e LeafGreen: ficam direto em intro/
   local SHARED = {
     ["intro_copyright.png"] = true,
+    ["intro_presents.png"] = true,
   }
   -- Diferem entre as versões: ficam em intro/firered/ ou intro/leafgreen/
   local VERSIONED = {
@@ -25,9 +27,22 @@ return function(mod)
     if v:find("firered") then return "firered" end
   end
 
+  -- PNGs que o jogo carrega diretamente, sem passar pelo cache .rgba.
+  local directImages = {}
+  for _, name in ipairs({
+    "back_button",
+    "page_swap_lower",
+    "page_swap_others",
+    "page_swap_upper",
+  }) do
+    directImages[CACHE .. "naming/" .. name .. ".png"] = ROOT .. "naming/" .. name .. ".png"
+  end
+
   -- Devolve o arquivo do mod para um caminho pedido pelo jogo, ou nil.
   local function resolve(src)
-    local name = type(src) == "string" and src:match("^" .. INTRO:gsub("%p", "%%%0") .. "([^/]+)$")
+    if type(src) ~= "string" then return nil end
+    if directImages[src] then return directImages[src] end
+    local name = src:match("^" .. INTRO:gsub("%p", "%%%0") .. "([^/]+)$")
     if not name then return nil end
     if SHARED[name] then return MOD_INTRO .. name end
     if VERSIONED[name] then
@@ -83,9 +98,6 @@ return function(mod)
   -- Ligue para logar TODO caminho pedido ao cache (uma vez cada). Barulhento.
   local DEBUG_ALL = false
 
-  local ROOT = "assets/gen3-export/"   -- onde ficam os PNGs exportados
-  local CACHE = "data/generated/gba/"  -- prefixo dos caminhos no cache do jogo
-
   -- Fontes: o cache guarda como .rgba (bytes crus RGBA, sem cabeçalho),
   -- então o PNG do mod é convertido na hora.
   local fonts = {
@@ -102,12 +114,81 @@ return function(mod)
   }
 
   local assets = {}
+  local function addRawPngs(directory, names)
+    for _, name in ipairs(names) do
+      local relative = directory .. "/" .. name
+      assets[CACHE .. relative .. ".rgba"] = {
+        file = ROOT .. relative .. ".png",
+        raw = true,
+      }
+    end
+  end
+
   for _, n in ipairs(fonts) do
     assets[CACHE .. n .. ".rgba"] = { file = ROOT .. n .. ".png", raw = true }
   end
   for cachePath, file in pairs(widths) do
     assets[CACHE .. cachePath] = { file = file }
   end
+
+  -- Esses consumidores leem os PNGs exportados como buffers RGBA do cache.
+  addRawPngs("pokemon/battle", { "elements", "elements_exp" })
+  addRawPngs("pokemon/party", {
+    "slot_main",
+    "slot_main_multi",
+    "slot_main_multi_selected",
+    "slot_main_selected",
+    "slot_wide",
+    "slot_wide_multi",
+    "slot_wide_multi_selected",
+    "slot_wide_selected",
+  })
+  addRawPngs("pokemon/summary", {
+    "hp_bar_green",
+    "hp_bar_red",
+    "hp_bar_yellow",
+    "layer_egg",
+    "layer_info",
+    "layer_info_shiny",
+    "layer_moves_info",
+    "layer_moves_info_shiny",
+    "layer_skills",
+    "layer_skills_shiny",
+    "menu_info",
+    "page_info",
+    "status_icons",
+  })
+  addRawPngs("trainer_card", {
+    "back_0",
+    "back_0_female",
+    "back_1",
+    "back_1_female",
+    "back_2",
+    "back_2_female",
+    "back_3",
+    "back_3_female",
+    "back_4",
+    "back_4_female",
+    "bg",
+    "bg_female",
+    "front_0",
+    "front_0_female",
+    "front_1",
+    "front_1_female",
+    "front_2",
+    "front_2_female",
+    "front_3",
+    "front_3_female",
+    "front_4",
+    "front_4_female",
+  })
+  addRawPngs("teachy_tv", { "end", "title" })
+  addRawPngs("items/tm_case", { "hm_icon" })
+
+  -- A tela de party tenta ler este arquivo como PNG diretamente pelo cache.
+  assets[CACHE .. "pokemon/party/status_icons.png"] = {
+    file = ROOT .. "pokemon/party/status_icons.png",
+  }
 
   -- Descarta fontes/chrome já carregados para que sejam relidos pela ponte.
   local function invalidateImages()
