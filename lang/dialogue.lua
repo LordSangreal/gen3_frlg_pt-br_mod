@@ -561,7 +561,7 @@ return {
   ["PokedexRating_Text_LessThan60"] = "Ah, você finalmente passou das\\n50 espécies!\\pDei a um dos meus ASSISTENTES o\\nCOMPARTILHADOR DE EXP. Não deixe\\pde ir buscá-lo!",
   ["PokedexRating_Text_LessThan70"] = "Hoho! Isso está se tornando uma\\nPOKéDEX muito respeitável!",
   ["PokedexRating_Text_LessThan80"] = "Muito bem!\\pAcho que você vai conseguir capturar\\nainda mais POKéMON pescando!",
-  ["PokedexRating_Text_LessThan90"] = "Maravilhoso! Deixa eu adivinhar...\\nVocê gosta de colecionar, nao é?",
+  ["PokedexRating_Text_LessThan90"] = "Maravilhoso! Deixa eu adivinhar...\\nVocê gosta de colecionar, não é?",
   ["PokedexRating_Text_LookForwardToFilledNationalDex"] = "Estou ansioso para ver você\\ncompletar a POKéDEX NACIONAL!",
   ["PokedexRating_Text_LoveSeeingYourPokedex"] = "CARVALHO: Ah, bem-vind{o_a}!\\pDiga-me, como anda a sua POKéDEX?\\pWahaha!\\pNa verdade, eu já sei como ela\\nestá, mas adoro vê-la mesmo assim!\\pVamos ver…",
   ["PokedexRating_Text_NationalDexSeenXOwnedY"] = "E a sua POKéDEX NACIONAL é:\\p{STR_VAR_1} POKéMON vistos e\\n{STR_VAR_2} POKéMON capturados.",

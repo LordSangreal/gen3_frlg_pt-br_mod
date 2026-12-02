@@ -13,6 +13,8 @@
 - Corrigir bugs menores de textos passando a janela:
   - Ao perguntar qual PC deve ser acessado, o nome "PC do PROF. CARVALHO" passa da janela por 3 letras
   - Ao pegar um item ZINCO, a mensagem "{PLAYER} guardou {STR_VAR_2}\\nno {STR_VAR_3}." aparece "ZINC" no lugar de "ZINCO"
-  - Nomes de algumas localidades (ESTRADA INCANDESCENTE)
+  - Nomes de algumas localidades:
+    - ESTRADA INCANDESCENTE
+    - CIDADE DE VERMILIO
 - Editar diversos gráficos do jogo:
   - placas "gym", "p.c." e "mart"
