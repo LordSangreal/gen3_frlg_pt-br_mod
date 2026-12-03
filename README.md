@@ -8,7 +8,7 @@ Eu tenho ajudado o Breno revisando a tradução mais cedo esse ano. E após as r
 
 Foi um processo bastante trabalhoso, e que fez uso considerável de tokens de IA para automatizar o processo de porte de textos dos arquivos XML e ASM para o formato LUA do gen1recomp. Ao longo das semanas, a mod foi sendo refinada, recebendo mais revisões textuais dos usuários, seguido de edições gráficas como a tela-título, as telas de batalha e as telas de sumário. Ela está próxima de ser completada, exceto por alguns diálogos ainda não cobertos, e alguns bugs anotados no [TODO.md](TODO.md).
 
-A mod foi testado por mim tanto no PC como no meu celular, e também tanto com o jogo avulso como combinando com algumas mods. Ela funcionou muito bem em conjunto com as seguintes mods:
+A mod foi testada por mim tanto no PC como no meu celular, e também tanto com o jogo avulso como combinando com algumas mods. Ela funcionou muito bem em conjunto com as seguintes mods:
 
 - [Voxel Diorama](https://github.com/Tooandorisu/Voxel-Diorama): Adiciona cenários 3D com voxels. Tem visual agradável e é mais leve do que as outras contrapartes da gen1 e gen2, embora possua alguns bugs aqui e ali. Também implementa ciclos de dia e noite.
 - [Kanto Gear](https://github.com/AverageConsumer/kanto-gear): Adiciona uma tela touch inferior, com diversos widgets complementares ao jogo. Excelente para jogadores de portáteis com duas telas, ou jogadores querendo jogar o jogo com o celular na vertical. Ela inclusive conta com uma tradução PT-BR que ajudei a fazer, junto aos criadores.
