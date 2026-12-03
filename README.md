@@ -28,7 +28,7 @@ E é isso. Espero que usufruam do gen1recomp com essa tradução, tal qual tamb�
 
 ## Trabalho Humano vs Inteligência Artificial
 
-Decidi adicionar esse aviso nos meus projetos para fins de transpar~encia, quanto a quais áreas dele teve envolvimento de IA e quais não tiveram.
+Decidi adicionar esse aviso nos meus projetos para fins de transparência, quanto a quais áreas dele teve envolvimento de IA e quais não tiveram.
 
 Na parte criativa, todos os textos traduzidos, gráficos editados, revisão textual e testes ingame foram todos feitos manualmente pelo Breno.
 
