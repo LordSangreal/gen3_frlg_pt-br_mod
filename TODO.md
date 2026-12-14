@@ -17,6 +17,6 @@
     - ESTRADA INCANDESCENTE
     - CIDADE DE VERMILIO
 - Editar diversos gráficos do jogo:
-  - placas "gym", "p.c." e "mart"
   - pisos 1F/2F/3F do Shopping de Celadon
+  - cogitar tentar expandir "GIN" para "GINÁSIO", nos prédios de ginásios das cidades
 - Implementar opção de alternar nomes de itens/movimentos/naturezas/habilidades entre traduzido e original inglês (ver com MFATech)

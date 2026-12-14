@@ -1,4 +1,15 @@
 return function(mod)
+  -- Função auxiliar para registrar tokens de gênero, permitindo que o diálogo se adapte ao gênero do jogador.
+  local function genderToken(male, female)
+    return function()
+      local Runtime = require("src.core.game3.runtime")
+      local session = Runtime.getSession()
+      local gender = session and session.gender
+      local isFemale = gender == 1 or gender == "female" or gender == "F" or gender == "girl"
+      return isFemale and female or male
+    end
+  end
+
   -- Função auxiliar para ler e carregar um catálogo de traduções a partir de um arquivo Lua.
   local function catalog(name)
     local rel = "lang/" .. name .. ".lua"
@@ -64,6 +75,14 @@ return function(mod)
       if type(value) == "string" and value ~= "" then apply(id, value) end
     end
   end
+
+  -- Registra tokens de gênero para permitir que o diálogo se adapte ao gênero do jogador.
+  mod.content.tokens:register("o_a", genderToken("o", "a"))
+  mod.content.tokens:register("O_A", genderToken("O", "A"))
+  mod.content.tokens:register("a", genderToken("", "a"))
+  mod.content.tokens:register("A", genderToken("", "A"))
+  mod.content.tokens:register("eu_ua", genderToken("eu", "ua"))
+  mod.content.tokens:register("EU_UA", genderToken("EU", "UA"))
 
   -- Início do processo de aplicação das traduções de diálogo, nomes e descrições de itens, movimentos, treinadores e strings.
   -- Aplica primeiro os diálogos comuns aos dois jogos (FireRed e LeafGreen).
