@@ -11,5 +11,7 @@ return function(mod)
   end
 
   loadFeature("dialogue")
+  loadFeature("dialogue_multichoice")
+  loadFeature("dialogue_pokedex")
   loadFeature("graphics")
 end
