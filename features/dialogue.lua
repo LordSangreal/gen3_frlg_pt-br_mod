@@ -83,6 +83,10 @@ return function(mod)
   mod.content.tokens:register("A", genderToken("", "A"))
   mod.content.tokens:register("eu_ua", genderToken("eu", "ua"))
   mod.content.tokens:register("EU_UA", genderToken("EU", "UA"))
+  mod.content.tokens:register("eu_inha", genderToken("eu", "inha"))
+  mod.content.tokens:register("EU_INHA", genderToken("EU", "INHA"))
+  mod.content.tokens:register("bom_boa", genderToken("bom", "boa"))
+  mod.content.tokens:register("BOM_BOA", genderToken("BOM", "BOA"))
 
   -- Início do processo de aplicação das traduções de diálogo, nomes e descrições de itens, movimentos, treinadores e strings.
   -- Aplica primeiro os diálogos comuns aos dois jogos (FireRed e LeafGreen).
