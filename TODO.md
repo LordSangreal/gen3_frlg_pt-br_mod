@@ -12,7 +12,5 @@
     - CIDADE DE VERMILIO
 - Editar diversos gráficos do jogo:
   - pisos 1F/2F/3F do Shopping de Celadon
-- Trocar ocorrências de "hábil" para "habilidos{o_a}"/"espert{o_a}/"astut{o_a}"
-  - Parei na linha 404 do dialogue_firered.lua
 - Ver possibilidade de inclusão de uma terceira fonte "narrow", para aplicá-la em alguns menus posteriormente.
 - Implementar opção de alternar nomes de itens/movimentos/naturezas/habilidades entre traduzido e original inglês (ver com MFATech)
